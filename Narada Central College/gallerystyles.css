@@ -1503,4 +1503,61 @@ header { padding: 12px 15px !important; }
     }
 
 }
+
+
+/* =========================================
+   FINAL MOBILE HAMBURGER MENU FIX
+========================================= */
+
+@media screen and (max-width: 768px) {
+
+    .menu-toggle {
+        display: flex !important;
+        position: relative;
+        z-index: 9999;
+        cursor: pointer;
+    }
+
+    header nav#mainNav {
+        display: flex !important;
+        position: absolute !important;
+        top: calc(100% + 8px) !important;
+        left: 15px !important;
+        right: 15px !important;
+        width: auto !important;
+
+        flex-direction: column !important;
+        align-items: stretch !important;
+
+        opacity: 0 !important;
+        visibility: hidden !important;
+        pointer-events: none !important;
+
+        transform: translateY(-10px) !important;
+        transition: 0.25s ease !important;
+
+        z-index: 9998 !important;
+    }
+
+    header nav#mainNav.active {
+        opacity: 1 !important;
+        visibility: visible !important;
+        pointer-events: auto !important;
+        transform: translateY(0) !important;
+    }
+
+    .menu-toggle.active span:nth-child(1) {
+        transform: translateY(8px) rotate(45deg) !important;
+    }
+
+    .menu-toggle.active span:nth-child(2) {
+        opacity: 0 !important;
+    }
+
+    .menu-toggle.active span:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg) !important;
+    }
+
+}
+
     
