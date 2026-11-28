@@ -1535,3 +1535,10 @@ header { padding: 12px 15px !important; }
         transform: translateY(0) !important;
     }
 }
+
+/* FIX: Hide gallery photos until a folder is opened */
+@media screen and (max-width: 768px) {
+    .gallery-container {
+        display: none;
+    }
+}
