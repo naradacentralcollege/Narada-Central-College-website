@@ -1029,220 +1029,6 @@ function handleSwipe() {
 }
 
 
-
-/* =====================================================
-   HAMBURGER MENU
-===================================================== */
-
-document.addEventListener(
-    'DOMContentLoaded',
-    function() {
-
-
-        const menuToggle =
-            document.getElementById(
-                'menuToggle'
-            );
-
-
-        const mainNav =
-            document.getElementById(
-                'mainNav'
-            );
-
-
-
-        if (
-            !menuToggle ||
-            !mainNav
-        ) {
-
-            return;
-
-        }
-
-
-
-        /* ---------------------------------------------
-           OPEN / CLOSE MENU
-        --------------------------------------------- */
-
-        menuToggle.addEventListener(
-            'click',
-            function() {
-
-
-                menuToggle.classList.toggle(
-                    'active'
-                );
-
-
-                mainNav.classList.toggle(
-                    'active'
-                );
-
-
-
-                const isOpen =
-                    mainNav.classList.contains(
-                        'active'
-                    );
-
-
-
-                menuToggle.setAttribute(
-                    'aria-expanded',
-                    isOpen
-                );
-
-
-            }
-        );
-
-
-
-        /* ---------------------------------------------
-           CLOSE MENU AFTER LINK CLICK
-        --------------------------------------------- */
-
-        const navLinks =
-            mainNav.querySelectorAll(
-                'a'
-            );
-
-
-
-        navLinks.forEach(
-            function(link) {
-
-
-                link.addEventListener(
-                    'click',
-                    function() {
-
-
-                        menuToggle.classList.remove(
-                            'active'
-                        );
-
-
-                        mainNav.classList.remove(
-                            'active'
-                        );
-
-
-                        menuToggle.setAttribute(
-                            'aria-expanded',
-                            'false'
-                        );
-
-
-                    }
-                );
-
-
-            }
-        );
-
-
-
-        /* ---------------------------------------------
-           CLOSE MENU WHEN RESIZED TO DESKTOP
-       
-
-        window.addEventListener(
-            'resize',
-            function() {
-
-
-                if (
-                    window.innerWidth >
-                    768
-                ) {
-
-
-                    menuToggle.classList.remove(
-                        'active'
-                    );
-
-
-                    mainNav.classList.remove(
-                        'active'
-                    );
-
-
-                    menuToggle.setAttribute(
-                        'aria-expanded',
-                        'false'
-                    );
-
-
-                }
-
-
-            }
-        );
-
-
-    }
-);
-
- --------------------------------------------- */
-
-        
-/* =====================================================
-   HAMBURGER MENU - FIXED
-===================================================== */
-
-const menuToggle = document.getElementById('menuToggle');
-const mainNav = document.getElementById('mainNav');
-
-if (menuToggle && mainNav) {
-
-    menuToggle.addEventListener('click', function () {
-
-        const isOpen = mainNav.classList.toggle('active');
-
-        menuToggle.classList.toggle('active', isOpen);
-
-        menuToggle.setAttribute(
-            'aria-expanded',
-            String(isOpen)
-        );
-
-    });
-
-    // Close menu after clicking a navigation link
-    mainNav.querySelectorAll('a').forEach(function (link) {
-
-        link.addEventListener('click', function () {
-
-            mainNav.classList.remove('active');
-            menuToggle.classList.remove('active');
-
-            menuToggle.setAttribute('aria-expanded', 'false');
-
-        });
-
-    });
-
-    // Close menu when switching to desktop view
-    window.addEventListener('resize', function () {
-
-        if (window.innerWidth > 768) {
-
-            mainNav.classList.remove('active');
-            menuToggle.classList.remove('active');
-
-            menuToggle.setAttribute('aria-expanded', 'false');
-
-        }
-
-    });
-
-}
-
-
 /* =====================================================
    INITIAL LOAD
 ===================================================== */
@@ -1252,7 +1038,40 @@ renderGallery();
 
 </script>
 
+<script>
+document.addEventListener("DOMContentLoaded", function () {
 
+    const menuToggle = document.getElementById("menuToggle");
+    const mainNav = document.getElementById("mainNav");
+
+    if (!menuToggle || !mainNav) {
+        console.error("Hamburger elements not found!");
+        return;
+    }
+
+    menuToggle.addEventListener("click", function () {
+
+        const isOpen = mainNav.classList.toggle("active");
+
+        menuToggle.classList.toggle("active", isOpen);
+        menuToggle.setAttribute("aria-expanded", isOpen);
+
+    });
+
+    mainNav.querySelectorAll("a").forEach(function (link) {
+
+        link.addEventListener("click", function () {
+
+            mainNav.classList.remove("active");
+            menuToggle.classList.remove("active");
+            menuToggle.setAttribute("aria-expanded", "false");
+
+        });
+
+    });
+
+});
+</script>
 </body>
 
 </html>
